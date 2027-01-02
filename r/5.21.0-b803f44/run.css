@@ -1,0 +1,8 @@
+html, body { margin: 0; height: 100%; overflow: hidden; overflow: clip; background: #000; overscroll-behavior: none; }
+canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+/* The keys are drawn on the canvas. These buttons lie on top of them, invisible, for screen readers and the Tab key. */
+#keys { position: absolute; inset: 0; transform-origin: 0 0; pointer-events: none; }
+#keys button { position: absolute; margin: 0; padding: 0; border: 0; background: none; opacity: 0; pointer-events: none; }
+#fit { position: absolute; left: 8px; bottom: 8px; height: 48px; touch-action: manipulation; margin: 0; padding: 0 16px; border: 1px solid #8c8c8c; border-radius: 8px; background: #1c1c1c; color: #f0f0f0; font: 600 16px/46px system-ui, sans-serif; white-space: nowrap; }
+#fit:focus-visible { outline: 3px solid #07cded; outline-offset: 2px; }
+#fit[hidden] { display: none; }

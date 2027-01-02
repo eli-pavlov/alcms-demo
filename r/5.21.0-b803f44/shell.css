@@ -1,0 +1,97 @@
+:root { color-scheme: light dark; --ground: #f2f2f2; --panel: #fff; --line: #c9c9c9; --text: #1a1a1a; --quiet: #565656; --act: #005a78; --on: #fff; }
+@media (prefers-color-scheme: dark) { :root { --ground: #111; --panel: #1c1c1c; --line: #3d3d3d; --text: #f0f0f0; --quiet: #b4b4b4; --act: #07cded; --on: #001318; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 17px/1.5 Barlow, system-ui, sans-serif; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+h1 { font-size: 28px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+button { min-height: 48px; padding: 0 20px; border: 1px solid var(--act); border-radius: 6px; background: var(--act); color: var(--on); font: 600 17px Barlow, system-ui, sans-serif; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; }
+
+#gate { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+#ask { width: min(420px, 100%); display: grid; gap: 14px; }
+#ask p { color: var(--quiet); }
+#ask label { font-weight: 600; margin-top: 10px; }
+#ask input { height: 56px; width: 100%; padding: 0 16px; border: 1px solid var(--quiet); border-radius: 6px; background: var(--panel); color: var(--text); font: 500 20px Barlow, system-ui, sans-serif; text-transform: uppercase; }
+#wrong { min-height: 1.5em; }
+#ask #wrong { color: var(--text); font-weight: 500; }
+
+#list, #archive, #versions { max-width: 1600px; margin: 0 auto; padding: 28px 24px 32px; display: grid; gap: 28px; }
+main header { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+header p, footer { color: var(--quiet); }
+#set { display: flex; flex-wrap: wrap; gap: 12px; }
+#full, #size-list { background: none; color: var(--act); }
+#size-list, #size-run { display: flex; align-items: center; gap: 10px; padding-left: 14px; }
+#size-list svg, #size-run svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cards, #strip { list-style: none; display: grid; gap: 24px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
+.cards a, #strip a { display: block; height: 100%; color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.cards a:hover, #strip a:hover { border-color: var(--act); }
+.cards img, #strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.cards h2, #strip h2 { font-size: 20px; line-height: 1.3; font-weight: 600; padding: 14px 18px 0; }
+.cards h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.cards h2 span + span { font-size: 16px; font-weight: 500; color: var(--quiet); white-space: nowrap; }
+/* The leading candidate: one word and a stronger frame. The outline takes no room, so the cards stay in line. */
+.cards h2 strong { display: inline-block; margin-left: 8px; padding: 1px 12px; border-radius: 6px; background: var(--act); color: var(--on); font-size: 16px; font-weight: 600; }
+.cards .leading a { border-color: var(--act); }
+.cards .leading a:not(:focus-visible) { outline: 3px solid var(--act); outline-offset: 0; }
+.cards p { color: var(--quiet); padding: 2px 18px 16px; }
+footer { font-size: 15px; max-width: 90ch; }
+/* The archive is the last and smallest choice of the list. */
+#store { justify-self: start; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--quiet); font-weight: 500; text-decoration: none; }
+#store:hover { border-color: var(--act); color: var(--act); }
+
+/* The versions of one variant: a row that scrolls sideways. A picture is never narrower than 340 pixels, so that versions can be told apart. */
+#versions { max-width: 1800px; gap: 14px; }
+#archive header > div, #versions header > div:nth-child(2) { flex: 1 1 200px; }
+#home, #back, #scroll button { display: flex; align-items: center; justify-content: center; gap: 8px; background: none; color: var(--act); }
+#home, #back { padding-left: 12px; }
+#scroll { display: flex; gap: 12px; }
+#scroll button { width: 56px; height: 56px; padding: 0; }
+#scroll button:disabled { color: var(--quiet); border-color: var(--line); cursor: default; }
+#store svg, #archive svg, #versions svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#strip { grid-auto-flow: column; grid-auto-columns: minmax(340px, 1fr); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin: 0 -24px; padding: 10px 24px 22px; scroll-padding: 24px; }
+#strip li { scroll-snap-align: start; }
+#strip h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 10px 18px; }
+#strip span { padding: 3px 12px; border-radius: 6px; background: var(--act); color: var(--on); font-size: 16px; }
+#strip .latest a { border-color: var(--act); }
+
+#stage { position: fixed; inset: 0; display: flex; flex-direction: column; background: #000; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#stage iframe { flex: 1; min-width: 0; min-height: 0; border: 0; display: block; }
+#notice { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 20px; padding: 6px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#wait { position: absolute; inset: 0; display: grid; place-content: center; gap: 16px; justify-items: center; background: #000; color: #e8e8e8; text-align: center; padding: 24px; }
+#wait:empty { display: none; }
+
+/* The key for the size of the screen stands in the empty room beside the program. */
+#size-run { position: absolute; left: 12px; bottom: 8px; min-height: 44px; background: #1c1c1c; border-color: #6e6e6e; color: #e8e8e8; font-weight: 500; font-size: 16px; }
+#size { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .72); overflow: auto; }
+#size > div { width: min(640px, 100%); display: grid; gap: 16px; padding: 28px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+#size h2 { font-size: 24px; line-height: 1.25; font-weight: 600; }
+#size p { color: var(--quiet); }
+#sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+#sizes button, #later { min-height: 56px; padding: 0 8px; background: none; color: var(--text); border-color: var(--quiet); }
+#sizes button:hover, #later:hover { border-color: var(--act); color: var(--act); }
+#sizes [aria-current] { background: var(--act); color: var(--on); }
+#sizes button:last-child { grid-column: span 2; }
+
+#touch { display: none; }
+@media (pointer: coarse) { #touch { display: block; } }
+@media (max-width: 600px) { h1 { font-size: 24px; } #list, #archive, #versions { padding: 20px 16px 28px; gap: 20px; } .cards, #strip { gap: 16px; }
+  #strip { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; margin: 0; padding: 0; } }
+@media (max-height: 480px) { #versions { padding-top: 12px; gap: 4px; } #strip { grid-auto-columns: minmax(300px, 1fr); } }
+
+/* On phones and tablets a strip beside the program holds the keys for turning and zooming. Phones are wider than the programs need, so it takes nothing away from them. */
+#work { flex: 1; min-height: 0; display: flex; }
+#tools { flex: none; width: 52px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; background: #111; border-right: 1px solid #3d3d3d; }
+#tools button { width: 44px; min-height: 44px; height: 44px; padding: 0; border: 1px solid #6e6e6e; background: #2a2a2a; color: #f0f0f0; font-size: 15px; touch-action: manipulation; }
+#tools button:disabled { color: #8a8a8a; border-color: #3d3d3d; background: none; }
+#tools button:active { background: #f0f0f0; color: #111; }
+#tools svg { display: block; width: 24px; height: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Which way the program is turned. shell.js decides; the padding keeps clear of the camera notch, which turns the other way. */
+#stage[data-turn="90"] { inset: 0 auto auto 100%; width: 100vh; width: 100dvh; height: 100vw; transform: rotate(90deg); transform-origin: 0 0; padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top); }
+#stage[data-turn="270"] { inset: 100vh auto auto 0; top: 100dvh; width: 100vh; width: 100dvh; height: 100vw; transform: rotate(-90deg); transform-origin: 0 0; padding: env(safe-area-inset-left) env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom); }
+#stage[data-turn="180"] { transform: rotate(180deg); padding: env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top) env(safe-area-inset-right); }
+#stage[data-tall] #work { flex-direction: column; }
+#stage[data-tall] #tools { width: auto; height: 52px; flex-direction: row; border-right: 0; border-bottom: 1px solid #3d3d3d; }

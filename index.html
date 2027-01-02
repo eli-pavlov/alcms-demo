@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ALCMS demonstration</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M4 16h24' stroke='%23fff' stroke-width='3' stroke-dasharray='5 4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="r/5.21.0-b803f44/shell.css">
+<script type="module" src="r/5.21.0-b803f44/shell.js"></script>
+</head>
+<body>
+<main id="gate" hidden>
+  <form id="ask">
+    <h1>ALCMS demonstration</h1>
+    <p>This demonstration is private. Enter the access code you were given.</p>
+    <label for="code">Access code</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+    <p id="wrong" role="alert"></p>
+    <button>Open</button>
+  </form>
+</main>
+<main id="list" hidden>
+  <header>
+    <div><h1>Airfield lighting control demo</h1><p id="revision" role="status"></p></div>
+    <div id="set"><button id="size-list" type="button" title="Size of this screen"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM9 20h6M12 16v4"/></svg><span></span></button><button id="full" type="button">Full screen</button></div>
+  </header>
+  <p id="touch">On a phone or tablet the programs open sideways and follow when you turn it. The keys at the edge turn and zoom the picture. Two fingers zoom as well, one finger moves.</p>
+  <ol id="cards" class="cards"></ol>
+  <a id="store" href="#archive"><svg viewBox="0 0 24 24"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>Archive</a>
+  <footer>Demonstration only: the lights are simulated and no real airfield is connected. What you press stays in your browser.</footer>
+</main>
+<main id="archive" hidden>
+  <header>
+    <button id="home" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Candidates</button>
+    <div><h1>Archive</h1><p>Earlier versions, and variants that are not developed further.</p></div>
+  </header>
+  <ol id="stored" class="cards"></ol>
+</main>
+<main id="versions" hidden>
+  <header>
+    <button id="back" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Archive</button>
+    <div><h1></h1><p>Choose the version to open.</p></div>
+    <div id="scroll" role="group" aria-label="More versions">
+      <button id="newer" type="button" aria-label="Newer versions" title="Newer versions"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="older" type="button" aria-label="Older versions" title="Older versions"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </header>
+  <ol id="strip"></ol>
+</main>
+<div id="stage" hidden>
+  <div id="notice" role="status" hidden><span></span><button type="button">Load it now</button></div>
+  <div id="work">
+    <div id="tools" role="toolbar" aria-label="View" hidden>
+      <button id="turn" type="button" aria-label="Turn the picture" title="Turn the picture"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button>
+      <button id="more" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="less" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="whole" type="button" aria-label="Show the whole screen" title="Show the whole screen">Fit</button>
+      <button id="big" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+  </div>
+  <button id="size-run" type="button" title="Size of this screen" hidden><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM9 20h6M12 16v4"/></svg><span></span></button>
+  <div id="wait" role="status"></div>
+</div>
+<div id="size" role="dialog" aria-modal="true" aria-labelledby="size-title" hidden>
+  <div>
+    <h2 id="size-title">How large is this screen?</h2>
+    <p>The programs are made for a 15.6-inch screen. Choose the size of yours once, and they always appear in their true size. Screens are measured from corner to corner, in inches.</p>
+    <div id="sizes"></div>
+    <button id="later" type="button">Close</button>
+  </div>
+</div>
+<noscript>This demonstration needs JavaScript.</noscript>
+</body>
+</html>
